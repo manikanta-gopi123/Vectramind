@@ -1,0 +1,370 @@
+Script for Pushing Form Data into google sheet
+============================================
+var flowResponse = JSON.parse(gmvariable.response_json);
+var Feedback=flowResponse.Feedback
+var Satisfaction= flowResponse.Satisfaction
+var Survey=flowResponse.Survey
+
+Converting Audio into link
+===============================
+var audio1 = audio + '';
+var mediaId = audio1.match(/mediaId=(\d+)/)[1];
+var mediaFormat = audio1.match(/mediaFormat=([^,}]+)/)[1];
+mediaFormat = mediaFormat.split("/")[1].split(";")[0].trim();
+mediaFormat = mediaFormat === 'mpeg' ? 'mp3' : mediaFormat;
+var audio = "https://wa.me.synapselive.com/images/" + mediaId + "." + mediaFormat;
+
+Data Inserting into phoneBook
+===============================
+https://wa.me.synapselive.com/customer-directory/phonebook-data-insert/
+var postdata = {
+  "customer_id":25,
+  "waba_id": "370424482832235",
+  "phone_number_id": phonenumberid,
+  "user_mobile_number": mobilenumber,
+  "data": {
+      "feedback" : Dealer,
+      "Satisfaction" : Satisfaction,
+      "Survey" : Reason,
+      "Voice_feed" : audio
+      }
+};
+postdata = JSON.stringify(postdata);
+
+
+
+=======================================================
+
+Converting PDF into link
+
+var mediaId = media.mediaId;
+var mediaFormat = media.mediaFormat;
+// Convert mediaFormat to string explicitly to avoid errors
+var mediaFormatStr = (mediaFormat !== undefined && mediaFormat !== null) ? String(mediaFormat) : '';
+if (mediaFormatStr.indexOf("application/pdf") !== -1) {
+    if (mediaId) {
+        var pdfUrl = "https://wa.me.synapselive.com/images/" + mediaId + ".pdf";
+    } else {
+        pdfUrl="mediaId is missing or invalid";
+    }
+} else {
+    pdfUrl="mediaFormat is not PDF or missing";
+}
+
+==================================================================
+
+Unsubscribe through Bot
+
+https://wa.me.synapselive.com/api-gateway/update/subscriptionstatus
+
+Body lo evali
+var postdata = {};
+postdata.customerId=25;
+postdata.botUnsubscribeKey=unsub;
+postdata.mobileNo=mobilenumber;
+postdata.phoneNumberId=phonenumberid;
+postdata.status=0
+postdata = JSON.stringify(postdata);
+
+
+{"status":true,"statusCode":200,"messages":"update.success"}
+
+unsub = JSON.parse(unsub)
+
+=============================================================
+
+SMS application api collection:
+ 
+{
+    "userName": "",
+    "priority": 0,
+    "referenceId": "{Reference Id}",
+    "dlrUrl": "https://{{base_url}}/sms-ui-api/sms/notifydlr",
+    "msgType": "{Language}",
+    "senderId": "{Sender Id}",
+    "message": "{Message}",
+    "mobileNumbers": {
+        "messageParams": [{
+            "mobileNumber": "{Mobile Number}"
+        }]
+    },
+    "password": ""
+}
+===============
+
+extracting form data using python
+================================
+data={"list_reply":null,"type":"nfm_reply","button_reply":null,"nfm_reply":{"response_json":{"Q2":"6","Q3":"4","Q4":["4"],"Q6":"3","Q7":"1","Q8":"4","Q10":"8","Q11":"2","Q13":"2","Q13_text_area":"Testing","flow_token":"Y63t52zsI1"},"name":"flow","body":"Sent"}}
+
+
+responses = data["nfm_reply"]["response_json"]
+responses["Q2"]
+
+nfm_reply = data["nfm_reply"]
+responses = nfm_reply["response_json"]
+qtwo = responses["Q2"]
+======================
+Inserting Gender,Region,DOB in phone book to capture campaign rate
+
+http://{{base_url}}/customer-directory/phonebook-data-insert/
+request body
+{
+  "customer_id": 0,
+  "waba_id": "string",
+  "phone_number_id": "string",
+  "user_mobile_number": "string",
+  "dob": "2025-12-31",
+  "gender": "string",
+  "region": "string",
+  "language": "string",
+  "data": {}
+}
+
+
+curl --location 'https://wa.me.synapselive.com/customer-directory/phonebook-data-insert/' \
+--header 'Content-Type: application/json' \
+--data '{
+    "customer_id": "25",
+    "waba_id": "370424482832235",
+    "phone_number_id": "453051604553555",
+    "user_mobile_number": "919703652653",
+    "data": {
+        "gender": "Male",
+        "dob": "1987-05-22",
+        "region": "VIJAYAWADA",
+        "language":"TELUGU",
+        "XYZ": "TEST-05jan26"
+    }
+}'
+==================================
+ps -aux|grep java|grep -v grep
+
+=================================================
+
+Bot  webhook configuration to capture User Interaction :
+https://wa.me.synapselive.com/vm-whatsapp/bot-api/campaignissendstatus
+
+
+This is an NONTRASH object :
+var postdata = {};
+postdata = {
+    "actualReply": message,
+    "contextMsgId": contextMsgId,
+    "customerId": customerId,
+    "initiatedtime": time,
+    "isTrash": 0,
+    "keyWord": message,
+    "message": message,
+    "mobileNo": mobilenumber,
+    "phoneNumberId": phonenumberid,
+    "userName": username,
+    "wabaId": wabaId
+}
+postdata = JSON.stringify(postdata);
+
+
+This is TRASH object:
+===================
+
+var postdata = {};
+postdata = {
+    "actualReply": message,
+    "contextMsgId": contextMsgId,
+    "customerId": customerId,
+    "initiatedtime": time,
+    "isTrash": 1,
+    "keyWord": message,
+    "message": message,
+    "mobileNo": mobilenumber,
+    "phoneNumberId": phonenumberid,
+    "userName": username,
+    "wabaId": wabaId
+}
+postdata = JSON.stringify(postdata);
+
+=================================
+
+1.Script for data extraction from node and used to upload in google sheet node in QA Environment
+=============================================================================================
+try {
+        var mediaData = mediaFileData + '';
+        var mediaId = mediaData.match(/mediaId=(\d+)/)[1];
+        var mediaFormat = mediaData.match(/mediaFormat=([^,}]+)/)[1];
+        var fileName = mediaData.match(/fileName=([^,}]+)/)[1].trim();
+        var extension = fileName.split('.').pop().trim() ||
+            mediaFormat.split('/')[1].split(';')[0].trim() || 'bin';
+        var savedMediaData = "https://dev.me.synapselive.com/images/" + mediaId + "." + extension;
+    } catch (e) {
+        console.error("Error parsing media string:", e);
+    }
+
+2.   To save the uploaded file in the particular path the script to be added.           	var pathName = name+'/'+departement
+======================================================================================================================================
+
+SESSION TEMPLATE API.
+====================
+curl --location 'https://wa.me.synapselive.com/api-gateway/send/message' \
+--header 'api_key: d4e1aca3-cbe5-4106-95e5-74256d15611f' \
+--header 'Content-Type: application/json' \
+--data '{
+    "phone_number": "919703652653",
+    "type": "INTERACTIVE_MSG_BTN",
+    "dlrUrl": "optional",
+    "verifyToken": "optional",
+    "userInteractiveMsg": {
+      "headerObj": {
+        "type": "text",
+        "text": "",
+        "link": "",
+        "mediaId": null,
+        "fileName": "",
+        "latitude": null,
+        "longitude": null,
+        "name": null,
+        "address": null,
+        "productRetailerId": null,
+        "catalogId": null
+      },
+      "body": {
+        "index": 0,
+        "type": "text",
+        "text": "Do you want us to connect now?"
+      },
+      "buttons": [
+        {
+          "type": "QUICK_REPLY",
+          "index": 0,
+          "id": "1",
+          "text": "YES"
+        },
+        {
+          "type": "QUICK_REPLY",
+          "index": 1,
+          "id": "2",
+          "text": "NO"
+        }
+      ],
+      "footerText": "",
+      "listObj": null,
+      "flow": null,
+      "ctaUrlInfo": null,
+      "thumbnailProductRetailerId": null,
+      "catalogId": null,
+      "productRetailerId": null,
+      "sectionObjs": null,
+      "addressMsgParams": null
+    },
+    "sessionTemplateId": 59,
+    "sessionTemplateName": "testing"
+  }'
+=========================================================================
+BOT API
+========
+
+curl --location 'https://wa.me.synapselive.com/api-gateway/botapi/session' \
+--header 'api_key: 08231319-16e1-43be-9004-458ade1b8054' \
+--header 'Content-Type: application/json' \
+--data '{
+  "botName": "GMCjourneyexperience",
+  "mobileNumber": "916303768348",
+  "phoneNumberId": "526277400567508",
+  "profileName": "GMC Arabia Insider"
+}'
+
+
+Retaining to same agent
+========================
+try {
+  if (userData) {
+    parsed = typeof userData === "string" ? JSON.parse(userData) : userData;
+  }
+
+  if (parsed && parsed.agentId) {
+    agent = parsed.agentId;
+  }
+} catch (e) {
+  agent = null;
+}
+=============================
+Working Hours script
+
+function isCurrentTimeInRange() {
+    var now = new Date();
+
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+
+    var currentMinutes = hours * 60 + minutes;
+
+    var startMinutes = 9 * 60;   // 09:00
+    var endMinutes = 21 * 60;    // 21:00
+
+    return currentMinutes >= startMinutes && currentMinutes <= endMinutes;
+}
+
+var isworkinghour = isCurrentTimeInRange().toString();
+========================================
+OCR Extraction
+
+var strD = JSON.parse(ocrExtractedData);
+var data = strD.extractedData;
+try {
+if (strD.status === "SUCCESS") {
+var text = (strD.extractedData || [])
+.join(" ")
+.replace(/\s+/g, " ")
+.toUpperCase();
+var expiry = (text.match(/(EXP|EXPIRY|VALID TO).*?(\d{2}[\/\-]\d{2}[\/\-]\d{4})/) || []
+)[2];
+if (!expiry) {
+var result = "FAILED";
+} else {
+var parts = expiry.split(/[\/\-]/);
+// DD/MM/YYYY
+var expDate = new Date(
+parts[2],
+parts[1] - 1,
+parts[0]
+);
+var today = new Date();
+today.setHours(0, 0, 0, 0);
+if (expDate >= today) {
+var result = "SUCCESS";
+} else {
+var result = "EXPIRED";
+}
+}
+} else {
+var result = "API Failed";
+}
+} catch (err) {
+var result = "FAILED";
+}
+
+
+
+======================================
+Dynamic List Script
+Api to get the details https://webconfirmation.mediclinic.ae/dpautcore/wabawebmocampaign/all/waba/appts/916303768348
+
+Api response  sample
+
+var apptDetails=apptdata.apptReminders.length>0?'true':'false'
+
+var appts = apptdata.apptReminders
+
+var list = [];
+
+for(var i = 0; i < appts.length; i++){
+  var description = appts[i].tranDate + " , " + appts[i].tranTime + " , " + appts[i].resDescEng
+  list.push({
+        title: "Appointment",
+        description: description,
+        vId: appts[i].vId,
+        patientname:appts[i].patientFirstnameEng
+    });
+}
+
+dynamicApptList = { apptReminders : list};
+
+dynamicApptList = JSON.stringify(dynamicApptList)

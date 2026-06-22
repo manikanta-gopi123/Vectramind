@@ -1,0 +1,344 @@
+/var/www/html/SFTP
+
+FTP Details
+Onstar FTP Details	
+Hostname	ftp.synapselive.com
+Port	22
+Username	Motorscamp
+Password	MoToC@M$987
+
+
+General Motors FTP Details	
+Hostname	ftp.synapselive.com
+Port	22
+Username	gmarabia
+Password	gM@b!MG987$
+35g1waUV95R6
+
+GM MEO
+
+host:mck-1wf2gfd-b07sgw0k0cxs-mp1.ftp.marketingcloudops.com
+port:22
+user:546017987
+password:GMProdftp@123
+
+WhatsApp DB connection	
+DB Server	10.0.77.35
+Username	wasupport
+Password	w@5upp0Rt#35
+Port	4566
+	
+WhatsApp DB connection MH UAT	
+DB Server	20.174.168.52
+Username	mhwasupport
+Password	Muba#52w@pp
+Port	2833
+	
+WhatsApp DB connection MH PROD	
+DB Server	20.174.168.171
+Username	mhwasupport
+Password	Muba#171w@pp
+Port	2833
+
+
+Sinch		
+URL	https://partner.appengage.sinch.com/dashboard/customers/19526/projects/21639	
+User Name	kartik.singumahanti@vectramind.com	
+Password	Vectramind*20	
+		
+URL	https://appengage.sinch.com/
+User Name	Jay@vectramind.com	
+Password	Vectramind*20	
+		
+		
+Chat360		
+URL	https://app.chat360.io/login
+User Name	partner+test@chat360.io	
+Password	Test@123	
+		
+Olayan UAE		
+URL	https://app.chat360.io/login
+User Name	mohammed@vectramind.com	
+Password	Vectramind@Chat360	
+		
+Olayan KSA		
+URL	https://app.chat360.io/login
+User Name	prasadu.bonthu@vectramind.com	
+Password	Vectramind*20	
+		
+bluuae		
+URL	https://app.chat360.io/login
+User Name	wa.support@vectramind.com	
+Password	Blu@1234	
+		
+Capital health		
+URL	https://app.chat360.io/login
+User Name	Moiz@vectramind.com	
+Password	Vectramind@123	
+		
+Capital health (Health Shield Medical Center)		
+URL	https://app.chat360.io/login
+User Name	rahul@capital-health.ae	
+Password	Test@1234	
+		
+FFC		
+URL	https://app.chat360.io/login
+User Name	ijjada.sivaram@vectramind.com	
+Password	$AsPEN!@76#	
+
+
+MH LINUX Server
+
+Ijjada.sivaram
+IJj@S!432(&
+
+ps -aux|grep java|grep -v grep
+
+ACTIVEMQ Details
+===============
+
+http://10.1.0.6:8161/admin/queues.jsp;jsessionid=kx84u3psp915a1iv4plglusl
+Whatsapp VPN Details
+---------------------
+https://2.48.2.74:443
+-- WhatsApp VPN
+prasadu.bonthu@vectramind.com
+22Bz09weC4I0
+
+WhatsApp VPN details:
+=======================
+https://2.48.2.74:443
+prasadu.bonthu@vectramind.com
+22Bz09weC4I0
+===============================
+WhatsApp DB connection details:
+===============================
+DB Server: 10.0.77.35(20.233.62.109)
+Port: 4566
+username:wasupport
+Pwd:35g1waUV95R6
+w@5upp0Rt#35
+
+WhatsApp DB connection details: MH
+=================================
+MH MySQL UAT
+IP : 20.174.168.52
+Port: 2833
+Username:  mhwasupport
+PWD: Muba#52w@pp
+
+MH MySQL PROD
+==========================
+IP : 20.174.168.171
+Port : 2833
+Username: mhwasupport
+Pwd:Muba#171w@pp
+=================================
+CUxjswLW
+================
+Linux Credentials
+==================
+Username:nadikatla.gopi
+Password:aZX1298MK3$$
+(20.233.31.210)
+
+MH UAT credentials:
+===================
+20.174.37.147
+Username: nadikatla.gopi
+Password: N@$!(@tla&
+==================
+Sinch Credentials
+=================
+--Sinch--
+URL:https://partner.appengage.sinch.com/dashboard/customers/19526/projects/21639
+Login : kartik.singumahanti@vectramind.com
+Pswd: Vectramind*20
+==========================
+MH :(customer admin)
+===========================
+password: Q18qoQnM
+user name:  wa.support@vectramind.com
+https://mh.fpengage.com/main
+
+MH Platform Admin access
+-----------------------
+padmin@vectramind.com
+waba@mhprod
+Chat 360
+==========
+olayan UAE account:
+mohammed@vectramind.com
+Vectramind@Chat360
+ 
+olayan KSA account:
+prasadu.bonthu@vectramind.com
+Vectramind*20
+
+TASC  Customer
+--------------
+lokesh@tasc.com
+Test@1234
+--------------
+sharifmazhar@absolutechoiceproperty.com
+Absolute@123
+-------------------------
+Username : Moiz@vectramind.com 
+Password : Vectramind@123
+--------------------------
+rahul@capital-health.ae
+Test@1234
+-------------------
+------------------------
+blu
+--------
+wa.support@vectramind.com
+Blu@1234
+SFTP Details
+===================
+SRH
+Username : Moiz@vectramind.com 
+Password : Vectramind@123
+============================
+HSMC
+rahul@capital-health.ae
+Test@1234
+============================
+host: ftp.synapselive.com
+port : 22
+username : Motorscamp
+passwrd: MoToC@M$987
+==============
+IDC Test Numbers
+=================
+Hussain   971526412563
+Adeeb       971507077756
+Nagababu    919640351564
+Kartik         971554286971
+Kartik       971505583246
+Farah         971525404835
+ffctest       97477714432
+971525133381 --> Shereen
+971505786505 --> smriti
+971503002724 -->Raziel
+========================
+ffc test number: 97477714432
+================================
+Momoona : 971522215403
+Home style test numbers:
+==============================
+General Motors Test Numbers
+=============================
+971503613396,971559788936,971569920187
+=====================================
+-API-Key Generation---
+
+curl --location 'https://wa.me.synapselive.com/api-gateway/authentication' 
+--header 'Content-Type: application/json' 
+--data-raw '{
+    "userName": "",
+    "password": "",
+    "phoneNumberId": ""
+}'
+
+===================================================================|
+971503613396,971559788936,971569920187,971506528458,971554566146,   |
+===================================================================|
+
+
+---Capital health customer UAT details---
+ 
+https://staging.chat360.io/login
+nadikatla.gopi@vectramind.com
+Test@123
+
+Active MQ Updated
+http://20.233.31.210:8161/admin/queues.jsp
+
+Linux server:MH
+
+Server : 20.174.169.29
+
+Ijjada.sivaram
+
+Password : IJj@D@9876#$
+
+================
+conque---leads
+Loayality----customers
+==========================
+Root User:
+UserName: manikantagopi7@gmail.com
+Password: Nadikatla@200
+
+
+IAM
+Account ID : 943653376716
+User_Name: Gopi-IAM
+Password: Nadikatla@2000
+
+943653376716
+
+https://ap-south-1.console.aws.amazon.com/ec2/home?region=ap-south-1#Instances:
+
+https://943653376716.signin.aws.amazon.com/console
+qm$KJ67!
+user1
+
+conque---leads
+Loayality----customers
+ 
+عربي-عربي	
+WhatsAppDB:10.0.77.35
+Port:4566
+username:gralerts
+pwd:gRl3Rt5#35
+
+https://web-staging.in/whatsapp.html?phone=971555789054
+Redirect to whatsapp
+
+SWAGGER:
+https://wa.me.synapselive.com/mo-engage/swagger-ui.html
+
+To check current Hour Logs:
+for i in /data/logs/*; do
+  if grep -rq "$(date +"%Y-%m-%d %H")" "$i"; then
+    echo "OK  → $i (logs found in current hour)"
+  else
+    echo "NO  → $i (no logs in current hour)"
+  fi
+done
+
+Updated Nagios details:
+==========================
+http://74.225.147.237/nagios/
+nagiosadmin
+vectra@9876
+
+Endpoint to save agent data
+============================
+https://wa.me.synapselive.com/api-gateway/savesessionclosedtrigger
+
+grep -a 'is your Facebook confirmation code' wabacore-22-05-2026-11-1.log
+
+host:mck-1wf2gfd-b07sgw0k0cxs-mp1.ftp.marketingcloudops.com
+port:22
+user:546017987
+password:GMProdftp@456
+
+
+============
+
+AI:
+1) Language Detection
+2) Audio Files
+3) Customised message for each MO
+4) Template Quality check alert
+5) Forms.
+6) Daily mails cammunications and Bots creation purpose.
+7) Script to check all services are writing logs every hour.
+
+Certificates:
+1) Prompt engineering
+2) AI tools workshop
+3) Dev of GEN AI basics
