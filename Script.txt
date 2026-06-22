@@ -15,7 +15,7 @@ mediaFormat = mediaFormat === 'mpeg' ? 'mp3' : mediaFormat;
 var audio = "https://wa.me.synapselive.com/images/" + mediaId + "." + mediaFormat;
 
 Data Inserting into phoneBook
-===============================
+================================
 https://wa.me.synapselive.com/customer-directory/phonebook-data-insert/
 var postdata = {
   "customer_id":25,
